@@ -1,0 +1,49 @@
+# Visual Studio
+.vs/
+**/.vs/
+**/*.user
+**/*.suo
+**/*.cache
+
+# Build output
+**/bin/
+**/obj/
+Debug/
+Release/
+x64/
+x86/
+
+# Private certificates and keys
+*.pfx
+*.p12
+*.key
+*.pem
+
+# Database files and backups
+*.bak
+*.mdf
+*.ldf
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+secrets.json
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+
+# Installer and generated packages
+Installable/
+
+# Local database connection strings
+**/ConnectionStrings.config
+
+
+# NuGet packages
+**/packages/
+
+# Visual Studio publish profiles
+**/Properties/PublishProfiles/*.pubxml

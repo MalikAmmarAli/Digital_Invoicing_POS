@@ -1,0 +1,207 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="POSModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Invoice">
+          <Key>
+            <PropertyRef Name="InvoiceRk" />
+          </Key>
+          <Property Name="InvoiceRk" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="InvoiceID" Type="nvarchar" MaxLength="20" />
+          <Property Name="InvoiceDate" Type="datetime" />
+          <Property Name="SupplierName" Type="nvarchar" MaxLength="50" />
+          <Property Name="SupAddress" Type="nvarchar" MaxLength="4000" />
+          <Property Name="SupPhone" Type="nvarchar" MaxLength="20" />
+          <Property Name="SupNatTaxNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="BuyerName" Type="nvarchar" MaxLength="50" />
+          <Property Name="BuyAddress" Type="nvarchar" MaxLength="4000" />
+          <Property Name="BuyPhone" Type="nvarchar" MaxLength="20" />
+          <Property Name="BuyNatTaxNo" Type="nvarchar" MaxLength="50" />
+          <Property Name="TermsOfSale" Type="nvarchar" MaxLength="4000" />
+          <Property Name="FBRInvoice" Type="nvarchar" MaxLength="500" />
+          <Property Name="PaymentType" Type="nvarchar" MaxLength="50" />
+          <Property Name="Posted_to_FBR" Type="bit" />
+          <Property Name="RegistrationType" Type="varchar" MaxLength="50" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Sales">
+          <Key>
+            <PropertyRef Name="SaleRk" />
+          </Key>
+          <Property Name="SaleRk" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SaleID" Type="varchar" MaxLength="20" />
+          <Property Name="ProdQuantity" Type="int" />
+          <Property Name="ProdDescription" Type="varchar" MaxLength="4000" />
+          <Property Name="PriceWithoutST" Type="decimal" Precision="20" Scale="2" />
+          <Property Name="STRate" Type="decimal" Precision="5" Scale="2" />
+          <Property Name="TotalST" Type="decimal" Precision="20" Scale="2" />
+          <Property Name="PriceWithST" Type="decimal" Precision="20" Scale="2" />
+          <Property Name="InvoiceId" Type="nvarchar" MaxLength="20" />
+          <Property Name="UOM" Type="nvarchar" MaxLength="20" />
+          <Property Name="Per_Item_Rate" Type="int" />
+          <Property Name="FurtherTax" Type="decimal" Precision="20" Scale="2" />
+          <Property Name="ExtraTax" Type="decimal" Precision="20" Scale="2" />
+        </EntityType>
+        <EntityType Name="Users">
+          <Key>
+            <PropertyRef Name="UserRk" />
+          </Key>
+          <Property Name="UserRk" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserID" Type="nvarchar" MaxLength="20" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Password" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityContainer Name="POSModelStoreContainer">
+          <EntitySet Name="Invoice" EntityType="Self.Invoice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sales" EntityType="Self.Sales" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Users" EntityType="Self.Users" Schema="dbo" store:Type="Tables" />
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="POSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Invoice">
+          <Key>
+            <PropertyRef Name="InvoiceRk" />
+          </Key>
+          <Property Name="InvoiceRk" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="InvoiceID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="InvoiceDate" Type="DateTime" Precision="3" />
+          <Property Name="SupplierName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SupAddress" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="SupPhone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="SupNatTaxNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BuyerName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="BuyAddress" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="BuyPhone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="BuyNatTaxNo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="TermsOfSale" Type="String" MaxLength="4000" FixedLength="false" Unicode="true" />
+          <Property Name="FBRInvoice" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="PaymentType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Posted_to_FBR" Type="Boolean" />
+          <Property Name="RegistrationType" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Sale">
+          <Key>
+            <PropertyRef Name="SaleRk" />
+          </Key>
+          <Property Name="SaleRk" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SaleID" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="ProdQuantity" Type="Int32" />
+          <Property Name="ProdDescription" Type="String" MaxLength="4000" FixedLength="false" Unicode="false" />
+          <Property Name="PriceWithoutST" Type="Decimal" Precision="20" Scale="2" />
+          <Property Name="STRate" Type="Decimal" Precision="5" Scale="2" />
+          <Property Name="TotalST" Type="Decimal" Precision="20" Scale="2" />
+          <Property Name="PriceWithST" Type="Decimal" Precision="20" Scale="2" />
+          <Property Name="InvoiceId" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="UOM" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Per_Item_Rate" Type="Int32" />
+          <Property Name="FurtherTax" Type="Decimal" Precision="20" Scale="2" />
+          <Property Name="ExtraTax" Type="Decimal" Precision="20" Scale="2" />
+        </EntityType>
+        <EntityType Name="User">
+          <Key>
+            <PropertyRef Name="UserRk" />
+          </Key>
+          <Property Name="UserRk" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserID" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Password" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityContainer Name="POSEntities1" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Invoices" EntityType="Self.Invoice" />
+          <EntitySet Name="Sales" EntityType="Self.Sale" />
+          <EntitySet Name="Users" EntityType="Self.User" />
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="POSModelStoreContainer" CdmEntityContainer="POSEntities1">
+          <EntitySetMapping Name="Invoices">
+            <EntityTypeMapping TypeName="POSModel.Invoice">
+              <MappingFragment StoreEntitySet="Invoice">
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="RegistrationType" ColumnName="RegistrationType" />
+                <ScalarProperty Name="Posted_to_FBR" ColumnName="Posted_to_FBR" />
+                <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
+                <ScalarProperty Name="InvoiceRk" ColumnName="InvoiceRk" />
+                <ScalarProperty Name="InvoiceID" ColumnName="InvoiceID" />
+                <ScalarProperty Name="InvoiceDate" ColumnName="InvoiceDate" />
+                <ScalarProperty Name="SupplierName" ColumnName="SupplierName" />
+                <ScalarProperty Name="SupAddress" ColumnName="SupAddress" />
+                <ScalarProperty Name="SupPhone" ColumnName="SupPhone" />
+                <ScalarProperty Name="SupNatTaxNo" ColumnName="SupNatTaxNo" />
+                <ScalarProperty Name="BuyerName" ColumnName="BuyerName" />
+                <ScalarProperty Name="BuyAddress" ColumnName="BuyAddress" />
+                <ScalarProperty Name="BuyPhone" ColumnName="BuyPhone" />
+                <ScalarProperty Name="BuyNatTaxNo" ColumnName="BuyNatTaxNo" />
+                <ScalarProperty Name="TermsOfSale" ColumnName="TermsOfSale" />
+                <ScalarProperty Name="FBRInvoice" ColumnName="FBRInvoice" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sales">
+            <EntityTypeMapping TypeName="POSModel.Sale">
+              <MappingFragment StoreEntitySet="Sales">
+                <ScalarProperty Name="ExtraTax" ColumnName="ExtraTax" />
+                <ScalarProperty Name="FurtherTax" ColumnName="FurtherTax" />
+                <ScalarProperty Name="Per_Item_Rate" ColumnName="Per_Item_Rate" />
+                <ScalarProperty Name="UOM" ColumnName="UOM" />
+                <ScalarProperty Name="InvoiceId" ColumnName="InvoiceId" />
+                <ScalarProperty Name="SaleRk" ColumnName="SaleRk" />
+                <ScalarProperty Name="SaleID" ColumnName="SaleID" />
+                <ScalarProperty Name="ProdQuantity" ColumnName="ProdQuantity" />
+                <ScalarProperty Name="ProdDescription" ColumnName="ProdDescription" />
+                <ScalarProperty Name="PriceWithoutST" ColumnName="PriceWithoutST" />
+                <ScalarProperty Name="STRate" ColumnName="STRate" />
+                <ScalarProperty Name="TotalST" ColumnName="TotalST" />
+                <ScalarProperty Name="PriceWithST" ColumnName="PriceWithST" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users">
+            <EntityTypeMapping TypeName="POSModel.User">
+              <MappingFragment StoreEntitySet="Users">
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="UserRk" ColumnName="UserRk" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
